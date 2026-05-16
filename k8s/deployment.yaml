@@ -1,0 +1,20 @@
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: autoscale-app
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: autoscale-app
+  template:
+    metadata:
+      labels:
+        app: autoscale-app
+    spec:
+      containers:
+      - name: autoscale-app
+        image: autoscale-app
+        ports:
+        - containerPort: 8080
